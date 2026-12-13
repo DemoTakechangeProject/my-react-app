@@ -15,6 +15,7 @@ import LoginScreen from "./LoginScreen"
 import RadioButtonComponent from "../component/RadioButtonComponent"
 import CheckBoxComponent from "../component/CheckBoxComponent"
 import TableComponent from "../component/TableComponent"
+import UseEffectExample from "../component/UseEffectExample"
 
 const App=()=>{
 
@@ -30,7 +31,8 @@ const App=()=>{
       // <RegistrationScreen/>
       // <RadioButtonComponent/>
       // <CheckBoxComponent/>
-      <TableComponent/>
+      // <TableComponent/>
+      <UseEffectExample/>
   )
 }
 
