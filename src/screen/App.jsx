@@ -17,6 +17,7 @@ import CheckBoxComponent from "../component/CheckBoxComponent"
 import TableComponent from "../component/TableComponent"
 import UseEffectExample from "../component/UseEffectExample"
 import HelloStudents from "../component/HelloStudents"
+import AddTeacher from "../component/AddTeacher"
 const App=()=>{
 
   return(
@@ -33,7 +34,8 @@ const App=()=>{
       // <CheckBoxComponent/>
       // <TableComponent/>
       // <UseEffectExample/>
-      <HelloStudents/>
+      // <HelloStudents/>
+      <AddTeacher/>
   )
 }
 

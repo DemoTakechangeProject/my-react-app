@@ -1,0 +1,14 @@
+.container{
+    justify-content: center;
+}
+
+.sub-container{
+    display: flex;
+    flex-direction: column;
+    border: 2px;
+    border-style:double;
+    text-align: center;
+    width: 500px;
+    padding: 50px;
+    gap: 20px;
+}
