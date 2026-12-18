@@ -23,7 +23,7 @@ const AddTeacher = () => {
         // console.log(teacher);
         // console.log('====================================');
 
-        const response = fetch("API",
+        const response = fetch("http://localhost:8080/teacher/add",
             {
                 method: "POST",
                 headers: {
