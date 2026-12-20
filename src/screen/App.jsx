@@ -18,6 +18,7 @@ import TableComponent from "../component/TableComponent"
 import UseEffectExample from "../component/UseEffectExample"
 import HelloStudents from "../component/HelloStudents"
 import AddTeacher from "../component/AddTeacher"
+import DisplayTeacher from "../component/DisplayTeacher"
 const App=()=>{
 
   return(
@@ -35,7 +36,8 @@ const App=()=>{
       // <TableComponent/>
       // <UseEffectExample/>
       // <HelloStudents/>
-      <AddTeacher/>
+      // <AddTeacher/>
+      <DisplayTeacher/>
   )
 }
 
