@@ -49,6 +49,7 @@
 
 import { useEffect, useState } from "react"
 import { Paper, TableContainer, Table, TableHead, TableRow, TableCell, TableBody } from "@mui/material"
+import DeleteIcon from '@mui/icons-material/Delete';
 const DisplayTeacher = () => {
 
     const [all_teacher, setAll_teacher] = useState([]);
@@ -57,7 +58,17 @@ const DisplayTeacher = () => {
         fetch("http://localhost:8080/teacher/all")
             .then(response => response.json())
             .then(data => setAll_teacher(data))
-    }, [])
+    }, [all_teacher])
+
+    const deleteTeacher = (tid) => {
+        const teacher_id = Number(tid);
+
+        fetch(`http://localhost:8080/teacher/delete/${teacher_id}`,{
+            method:"DELETE"
+        })
+        .then(response=>response.text())
+        .then(response=>alert(response))
+    }
 
     return (
         <TableContainer component={Paper}>
@@ -78,6 +89,7 @@ const DisplayTeacher = () => {
                             <TableCell align="center">{teacher.teacherId}</TableCell>
                             <TableCell align="center">{teacher.teacherName}</TableCell>
                             <TableCell align="center">{teacher.teacherAge}</TableCell>
+                            <TableCell align="center"><DeleteIcon onClick={() => deleteTeacher(teacher.teacherId)} /></TableCell>
                         </TableRow>
                     ))}
                 </TableBody>

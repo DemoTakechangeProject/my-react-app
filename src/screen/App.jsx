@@ -38,8 +38,8 @@ const App=()=>{
       // <UseEffectExample/>
       // <HelloStudents/>
       // <AddTeacher/>
-      // <DisplayTeacher/>
-      <TeacherById/>
+      <DisplayTeacher/>
+      // <TeacherById/>
   )
 }
 
