@@ -50,9 +50,13 @@
 import { useEffect, useState } from "react"
 import { Paper, TableContainer, Table, TableHead, TableRow, TableCell, TableBody } from "@mui/material"
 import DeleteIcon from '@mui/icons-material/Delete';
+import EditSquareIcon from '@mui/icons-material/EditSquare';
+import UpdateTeacher from "./UpdateTeacher";
+
 const DisplayTeacher = () => {
 
     const [all_teacher, setAll_teacher] = useState([]);
+    const [teacher,setTeacher] = useState({});
 
     useEffect(() => {
         fetch("http://localhost:8080/teacher/all")
@@ -70,7 +74,18 @@ const DisplayTeacher = () => {
         .then(response=>alert(response))
     }
 
+    const updateTeacher=(teacher={})=>{
+       setTeacher(teacher);
+       console.log('====================================');
+       console.log("teacher:",teacher);
+       console.log('====================================');
+    }
+
     return (
+        <div>
+        {
+            Object.keys(teacher).length==0?
+        // Table View
         <TableContainer component={Paper}>
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
                 <TableHead>
@@ -90,11 +105,17 @@ const DisplayTeacher = () => {
                             <TableCell align="center">{teacher.teacherName}</TableCell>
                             <TableCell align="center">{teacher.teacherAge}</TableCell>
                             <TableCell align="center"><DeleteIcon onClick={() => deleteTeacher(teacher.teacherId)} /></TableCell>
+                            <TableCell align="center"><EditSquareIcon onClick={() => updateTeacher(teacher)} /></TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
             </Table>
         </TableContainer>
+        :
+        // Update View
+        <UpdateTeacher teacherData={teacher}/>
+        }
+        </div>
     )
 }
 
