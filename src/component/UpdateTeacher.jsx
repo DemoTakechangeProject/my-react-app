@@ -6,15 +6,33 @@ const UpdateTeacher = ({teacherData}) => {
 
     const {teacherId,teacherName,teacherAge} = teacherData;
 
-    const [teacher_id, setTeacher_id] = useState(teacherId) // 101
+    const [teacher_id, setTeacher_id] = useState(teacherId) // 1
     const [teacher_name, setTeacher_name] = useState(teacherName) // Amit
     const [teacher_age, setTeacher_age] = useState(teacherAge) // 29
 
-    useEffect(()=>{
+
+    const updateTeacher = () =>{
+        const teacher = {
+            teacherId: Number(teacher_id), // 1
+            teacherName: teacher_name,     // Rahul Jadhav
+            teacherAge: Number(teacher_age) // 30
+        }
+
+        const res = fetch(`http://localhost:8080/teacher/update/${teacher_id}`,{
+            method:"PUT",
+            headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(teacher)
+        })
+
         console.log('====================================');
-        console.log("TeacherData:",teacherData);
+        console.log(res);
         console.log('====================================');
-    },[])
+        
+    }
+
+    
 
     return (
         <div className="container">
@@ -40,7 +58,7 @@ const UpdateTeacher = ({teacherData}) => {
                 />
                 <Button
                     variant="contained"
-                    // onClick={addTeacherInfo}
+                    onClick={()=>updateTeacher()}
                 >Update Teacher</Button>
             </div>
         </div>

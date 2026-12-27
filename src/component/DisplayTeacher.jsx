@@ -62,7 +62,7 @@ const DisplayTeacher = () => {
         fetch("http://localhost:8080/teacher/all")
             .then(response => response.json())
             .then(data => setAll_teacher(data))
-    }, [all_teacher])
+    }, [])
 
     const deleteTeacher = (tid) => {
         const teacher_id = Number(tid);
