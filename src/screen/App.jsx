@@ -20,6 +20,7 @@ import HelloStudents from "../component/HelloStudents"
 import AddTeacher from "../component/AddTeacher"
 import DisplayTeacher from "../component/DisplayTeacher"
 import TeacherById from "../component/TeacherById"
+import TeacherScreen from "../teacher_module/teacher_screen/TeacherScreen"
 const App=()=>{
 
   return(
@@ -38,8 +39,9 @@ const App=()=>{
       // <UseEffectExample/>
       // <HelloStudents/>
       // <AddTeacher/>
-      <DisplayTeacher/>
+      // <DisplayTeacher/>
       // <TeacherById/>
+      <TeacherScreen/>
   )
 }
 
